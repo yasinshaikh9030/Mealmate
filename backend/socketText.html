@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Socket.io Test Client</title>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        // Replace this with your server's URL if it's different
+        const socket = io("http://localhost:3000");
+
+        // Optional: Add listeners to see what's happening
+        socket.on("connect", () => {
+            console.log("Connected to the server with ID:", socket.id);
+        });
+
+        socket.on("disconnect", () => {
+            console.log("Disconnected from the server.");
+        });
+    </script>
+</head>
+
+<body>
+    <h1>Socket.io Test Client</h1>
+    <p>Check the browser's developer console to see connection messages.</p>
+</body>
+
+</html>
