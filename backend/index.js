@@ -4,6 +4,7 @@ import connectDB from "./config/dbconnect.js";
 import http from "http";
 import { Server } from "socket.io";
 import router from "./routes/allRoutes.js";
+import fileUpload from "express-fileupload";
 
 const app = express();
 dotenv.config();
@@ -28,6 +29,13 @@ io.on("connection", (socket) => {
 
 // Middleware
 app.use(express.json());
+
+app.use(
+  fileUpload({
+    useTempFiles: true, 
+ 
+  })
+);
 
 server.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
